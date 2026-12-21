@@ -8,6 +8,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Príncipe Marcenaria">
 <title>Príncipe Marcenaria</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>html,body{margin:0;height:100%;background:#F6F4F0;color:#8A5A2B;font:18px system-ui,sans-serif}#c{display:flex;align-items:center;justify-content:center;height:100%;text-align:center;padding:20px;box-sizing:border-box}</style>
 </head>
 <body>
@@ -20,7 +23,9 @@
   function poe(h) { document.open(); document.write(h); document.close(); }
   function copia() { try { return localStorage.getItem('paginaApp'); } catch (e) { return null; } }
   var ctl = window.AbortController ? new AbortController() : null;
-  var tm = setTimeout(function () { if (ctl) ctl.abort(); }, 12000);
+  // com cópia no aparelho espera só 5 s pela internet; sem cópia, 15 s
+  var tm = setTimeout(function () { if (ctl) ctl.abort(); }, copia() ? 5000 : 15000);
+  if ('serviceWorker' in navigator) try { navigator.serviceWorker.register('sw.js'); } catch (e) {}
   fetch(U + '&t=' + Date.now(), { credentials: 'omit', cache: 'no-store', signal: ctl ? ctl.signal : undefined })
     .then(function (r) { if (!r.ok) throw new Error('status ' + r.status); return r.text(); })
     .then(function (h) { clearTimeout(tm); if (h.indexOf('id="tela"') < 0) throw new Error('tela'); try { localStorage.setItem('paginaApp', h); } catch (e) {} poe(h); })
