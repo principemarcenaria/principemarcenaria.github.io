@@ -3,28 +3,369 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#8A5A2B">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Príncipe Marcenaria">
-<title>Príncipe Marcenaria</title>
-<style>html,body{margin:0;height:100%;background:#F6F4F0;color:#8A5A2B;font:18px system-ui,sans-serif}#c{display:flex;align-items:center;justify-content:center;height:100%;text-align:center;padding:20px;box-sizing:border-box}</style>
+<title>Príncipe Marcenaria | Marcenaria e móveis planejados sob medida no Rio de Janeiro</title>
+<meta name="description" content="Marcenaria e móveis planejados sob medida no Rio de Janeiro: cozinhas, armários, painéis, racks e gabinetes. Peça seu orçamento pelo WhatsApp.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Príncipe Marcenaria","description":"Marcenaria e móveis planejados sob medida no Rio de Janeiro.","telephone":"+55 21 98397-9044","areaServed":["Grande Tijuca","Zona Sul","Barra da Tijuca","Recreio dos Bandeirantes"],"sameAs":["https://www.instagram.com/marcenariaprincipe/","https://share.google/YXFkcQiq9FyhqMcUU"]}</script>
+<style>
+:root{
+  --bg:#26251F; --bg2:#1E1D18; --bg3:#2F2E27;
+  --cream:#F5F0E6; --cream2:#E7DED0; --muted:#B9B0A0;
+  --gold:#D2AD6C; --gold2:#E1C18D;
+  --wa:#246B48; --wa-d:#1D5A3C;
+  --line:rgba(245,240,230,.12);
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+.eyebrow{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.1}
+h2{font-size:clamp(1.9rem,4vw,3rem);margin:.6rem 0 1rem}
+.lead{color:var(--cream2);font-size:1.08rem;max-width:58ch}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.5rem;border-radius:999px;font-weight:700;font-size:1rem;border:1.5px solid transparent;cursor:pointer;transition:.2s transform,.2s background,.2s border-color}
+.btn:hover{transform:translateY(-2px)}
+.btn-wa{background:var(--wa);color:var(--cream)}
+.btn-wa:hover{background:var(--wa-d)}
+.btn-ghost{border-color:var(--line);color:var(--cream)}
+.btn-ghost:hover{border-color:var(--gold)}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:.3s background,.3s border-color;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(30,29,24,.92);backdrop-filter:blur(10px);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.nav{height:84px}.nav img{height:68px;width:auto}
+.nav ul{display:flex;gap:2rem;list-style:none;font-size:.95rem;color:var(--cream2)}
+.nav ul a:hover{color:var(--gold)}
+.nav .btn{padding:.65rem 1.2rem;font-size:.92rem}
+@media(max-width:860px){.nav ul{display:none}}
+@media(max-width:900px){.services{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.services{grid-template-columns:1fr}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:120px 0 72px;overflow:hidden;background:#1b1a15}
+
+.hero .herobg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.hero .slot{position:absolute;inset:0;display:flex;justify-content:flex-end;align-items:flex-start;padding:100px 4% 0;color:rgba(245,240,230,.3);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(24,23,19,.92) 0%,rgba(24,23,19,.55) 45%,rgba(24,23,19,.25) 100%),linear-gradient(90deg,rgba(24,23,19,.6) 0%,transparent 60%)}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{font-size:clamp(2.5rem,7vw,5.4rem);max-width:20ch;margin:.9rem 0 1.2rem}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero .lead{margin-bottom:2rem}
+.hero .cta{display:flex;flex-wrap:wrap;gap:.9rem}
+.hero .meta{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:2.6rem;color:var(--cream2);font-size:.92rem}
+.hero .meta span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-right:.6rem;vertical-align:middle}
+
+section{padding:96px 0}
+.alt{background:var(--bg2)}
+
+/* serviços */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:3rem;border-radius:6px;overflow:hidden}
+.svc{background:var(--bg);padding:2rem 1.7rem;transition:.25s background}
+.svc:hover{background:var(--bg3)}
+.svc .n{font-family:var(--serif);color:var(--gold);font-size:1rem;letter-spacing:.1em}
+.svc h3{font-size:1.45rem;margin:.7rem 0 .5rem}
+.svc p{color:var(--muted);font-size:.95rem}
+
+/* galeria */
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:3rem}
+.ph{position:relative;border-radius:6px;overflow:hidden;background:#2a2923;min-height:260px;display:flex;align-items:flex-end;margin:0}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,19,15,.8),transparent 55%)}
+.ph .cap{position:relative;z-index:2;padding:1.1rem 1.3rem}
+.ph .cap b{display:block;font-family:var(--serif);font-size:1.2rem}
+.ph .cap small{color:var(--gold2);letter-spacing:.14em;text-transform:uppercase;font-size:.7rem}
+.ph .tag{position:absolute;top:12px;left:12px;z-index:2;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,240,230,.5);border:1px solid var(--line);padding:.2rem .6rem;border-radius:999px}
+.g1{grid-column:span 7;min-height:420px}.g2{grid-column:span 5;min-height:420px}
+.g3{grid-column:span 4;min-height:360px}.g4{grid-column:span 4;min-height:360px}.g5{grid-column:span 4;min-height:360px}
+@media(max-width:760px){.g1,.g2,.g3,.g4,.g5{grid-column:span 12;min-height:280px}}
+.more{margin-top:2rem;text-align:center;color:var(--muted)}
+.more a{color:var(--gold);border-bottom:1px solid var(--gold)}
+
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:3rem auto 0;max-width:880px}
+.ba figure{position:relative;border-radius:6px;overflow:hidden;margin:0;background:#2a2923}
+.ba img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.ba figcaption{position:absolute;left:12px;top:12px;background:rgba(24,23,19,.8);color:var(--cream);padding:.3rem .8rem;border-radius:999px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+.ba figcaption.after{background:var(--gold);color:#1a1200;font-weight:700}
+@media(max-width:560px){.ba{grid-template-columns:1fr}}
+/* processo */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;margin-top:3rem;counter-reset:s}
+.step{counter-increment:s;border-top:2px solid var(--gold);padding-top:1.3rem}
+.step::before{content:"0" counter(s);font-family:var(--serif);font-size:2.4rem;color:var(--gold)}
+.step h3{font-size:1.35rem;margin:.4rem 0 .4rem}
+.step p{color:var(--muted);font-size:.96rem}
+
+/* porquê */
+.why{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.why ul{list-style:none;display:grid;gap:1.1rem}
+.why li{display:flex;gap:1rem;padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.why li b{font-family:var(--serif);font-size:1.15rem;display:block}
+.why li span{color:var(--muted);font-size:.95rem}
+.why li i{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-style:normal;font-size:.85rem;margin-top:.2rem}
+@media(max-width:860px){.why{grid-template-columns:1fr;gap:2rem}}
+
+/* orçamento */
+.quote{background:linear-gradient(160deg,#34322a,#26251F);border:1px solid var(--line);border-radius:10px;padding:clamp(1.6rem,4vw,3.2rem);display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center}
+.quote form{display:grid;gap:1rem}
+label{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+select,textarea,input[type=text]{width:100%;margin-top:.4rem;background:var(--bg2);color:var(--cream);border:1px solid var(--line);border-radius:6px;padding:.85rem 1rem;font:inherit}
+select:focus,textarea:focus,input:focus{outline:2px solid var(--gold);outline-offset:1px}
+textarea{min-height:92px;resize:vertical}
+.hint{font-size:.85rem;color:var(--muted)}
+@media(max-width:860px){.quote{grid-template-columns:1fr;gap:2rem}}
+
+/* faq */
+.faq{max-width:820px;margin-top:2.5rem}
+details{border-bottom:1px solid var(--line);padding:1.2rem 0}
+summary{cursor:pointer;font-family:var(--serif);font-size:1.2rem;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::after{content:"+";color:var(--gold);font-size:1.5rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--cream2);margin-top:.8rem;max-width:62ch}
+summary::-webkit-details-marker{display:none}
+
+/* footer */
+footer{background:var(--bg2);border-top:1px solid var(--line);padding:56px 0 100px}
+.foot{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:2.5rem}
+.foot img{height:84px;width:auto;margin-bottom:1rem}
+.foot h4{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem}
+.foot p,.foot a{color:var(--cream2);font-size:.95rem;display:block;margin-bottom:.35rem}
+.foot a:hover{color:var(--gold)}
+.copy{margin-top:2.5rem;padding-top:1.2rem;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
+@media(max-width:760px){.foot{grid-template-columns:1fr}}
+
+/* whatsapp flutuante */
+.fab{position:fixed;right:18px;bottom:18px;z-index:60;width:62px;height:62px;border-radius:50%;background:var(--wa);color:var(--cream);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:.2s transform}
+.fab:hover{transform:scale(1.07)}
+.fab svg{width:30px;height:30px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media(max-width:900px){.services{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.services{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-<div id="c">Abrindo a Príncipe Marcenaria…</div>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#top" aria-label="Príncipe Marcenaria"><img src="logo.png" alt="Príncipe Marcenaria"></a>
+    <ul>
+      <li><a href="#servicos">O que fazemos</a></li>
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#antes-depois">Antes e depois</a></li>
+      <li><a href="#processo">Como trabalhamos</a></li>
+      <li><a href="#faq">Dúvidas</a></li>
+    </ul>
+    <a class="btn btn-wa wa" href="#" data-msg="Olá! Vim pelo site e quero um orçamento. Ambiente: ___ Cidade/bairro: ___">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.6 4.1 1.6 5.9L0 24l6.4-1.7a11.9 11.9 0 0 0 5.6 1.4c6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.3zM12 21.7c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.8 1 1-3.7-.2-.4a9.8 9.8 0 0 1-1.5-5.2C2.1 6.5 6.5 2.1 12 2.1c2.6 0 5.1 1 6.9 2.9a9.7 9.7 0 0 1 2.9 6.9c0 5.4-4.4 9.8-9.8 9.8zm5.4-7.3c-.3-.1-1.7-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.1-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 1.8.8 2.5.8 3.4.7.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+      Orçamento
+    </a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <img class="herobg" src="fotos/sala-painel.webp" alt="Sala com painel amadeirado de ponta a ponta, feito pela Príncipe Marcenaria" fetchpriority="high">
+  <div class="wrap">
+    <p class="eyebrow">Marcenaria sob medida · Rio de Janeiro</p>
+    <h1>Móveis planejados <em>sob medida</em> no Rio de Janeiro.</h1>
+    <p class="lead">Projetamos, fabricamos e montamos na sua casa. Conte o ambiente e a sua cidade pelo WhatsApp e receba seu orçamento.</p>
+    <div class="cta">
+      <a class="btn btn-wa wa" href="#" data-msg="Olá! Vim pelo site e quero um orçamento. Ambiente: ___ Cidade/bairro: ___">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.6 4.1 1.6 5.9L0 24l6.4-1.7a11.9 11.9 0 0 0 5.6 1.4c6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.3zM12 21.7c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.8 1 1-3.7-.2-.4a9.8 9.8 0 0 1-1.5-5.2C2.1 6.5 6.5 2.1 12 2.1c2.6 0 5.1 1 6.9 2.9a9.7 9.7 0 0 1 2.9 6.9c0 5.4-4.4 9.8-9.8 9.8zm5.4-7.3c-.3-.1-1.7-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.1-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 1.8.8 2.5.8 3.4.7.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+        Pedir orçamento no WhatsApp
+      </a>
+      <a class="btn btn-ghost" href="#projetos">Ver projetos</a>
+    </div>
+    <div class="meta">
+      <span>Projeto sob medida</span>
+      <span>Fabricação e montagem</span>
+      <span>Projeto mostrado antes da produção</span>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="wrap">
+    <p class="eyebrow rv">O que fazemos</p>
+    <h2 class="rv">Cada móvel nasce da medida do seu ambiente.</h2>
+    <p class="lead rv">Do projeto à montagem. Estes são os ambientes que mais fazemos:</p>
+    <div class="services">
+      <div class="svc rv"><span class="n">01</span><h3>Cozinhas</h3><p>Armários e módulos sob medida, com frentes e puxadores escolhidos junto com você.</p></div>
+      <div class="svc rv"><span class="n">02</span><h3>Quartos</h3><p>Guarda-roupas e armários que aproveitam a parede inteira.</p></div>
+      <div class="svc rv"><span class="n">03</span><h3>Salas</h3><p>Painéis, racks e buffets feitos para o vão e a parede do seu ambiente.</p></div>
+      <div class="svc rv"><span class="n">04</span><h3>Banheiros</h3><p>Gabinetes com portas e gavetas, na medida da sua cuba e do seu espaço.</p></div>
+      <div class="svc rv"><span class="n">05</span><h3>Áreas de trabalho</h3><p>Armários de apoio e bancadas para home office e escritório.</p></div>
+      <div class="svc rv"><span class="n">06</span><h3>Portas de correr</h3><p>Folhas no acabamento do ambiente, com trilho bem ajustado.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJETOS -->
+<section id="projetos" class="alt">
+  <div class="wrap">
+    <p class="eyebrow rv">Projetos</p>
+    <h2 class="rv">Obras reais, feitas por nós.</h2>
+    <p class="lead rv">Um projeto por card, com a decisão de execução em uma linha.</p>
+    <div class="gallery">
+      <figure class="ph g1 rv"><img loading="lazy" src="fotos/sala-painel.webp" alt="Sala com painel de placas amadeiradas de ponta a ponta"><figcaption class="cap"><small>Sala · Painel</small><b>Placas amadeiradas de ponta a ponta</b></figcaption></figure>
+      <figure class="ph g2 rv"><img loading="lazy" src="fotos/cozinha-azul-torre.webp" alt="Cozinha com armários azuis e torre amadeirada com nicho para eletrodomésticos"><figcaption class="cap"><small>Cozinha</small><b>Armários azuis e torre amadeirada com nicho</b></figcaption></figure>
+      <figure class="ph g3 rv"><img loading="lazy" src="fotos/aparador.webp" alt="Buffet com tampo de madeira e portas em acabamento cinza"><figcaption class="cap"><small>Buffet</small><b>Frentes cinza com tampo amadeirado</b></figcaption></figure>
+      <figure class="ph g4 rv"><img loading="lazy" src="fotos/closet-interno.webp" alt="Closet com interior branco, gavetas e prateleiras"><figcaption class="cap"><small>Closet</small><b>Interior branco com gavetas e prateleiras</b></figcaption></figure>
+      <figure class="ph g5 rv"><img loading="lazy" src="fotos/porta-painel.webp" alt="Porta camuflada aberta no painel amadeirado da sala"><figcaption class="cap"><small>Detalhe</small><b>Porta camuflada no mesmo acabamento do painel</b></figcaption></figure>
+    </div>
+    <p class="more rv"><a href="https://share.google/YXFkcQiq9FyhqMcUU" target="_blank" rel="noopener">Ver a Príncipe no Google e as avaliações</a> · Mais trabalhos no Instagram <a href="https://www.instagram.com/marcenariaprincipe/" target="_blank" rel="noopener">@marcenariaprincipe</a></p>
+  </div>
+</section>
+
+<!-- ANTES E DEPOIS -->
+<section id="antes-depois">
+  <div class="wrap">
+    <p class="eyebrow rv">Antes e depois</p>
+    <h2 class="rv">A mesma parede, antes e depois do painel.</h2>
+    <p class="lead rv">Parede branca antes. Depois, painel de placas amadeiradas de ponta a ponta, com a porta camuflada no mesmo acabamento.</p>
+    <div class="ba rv">
+      <figure><img loading="lazy" src="fotos/sala-antes.webp" alt="Parede da sala antes do painel, com TV e ar-condicionado sobre parede branca"><figcaption>Antes</figcaption></figure>
+      <figure><img loading="lazy" src="fotos/sala-depois.webp" alt="A mesma parede depois, com o painel de placas amadeiradas"><figcaption class="after">Depois</figcaption></figure>
+    </div>
+    <p class="more rv"><a class="wa" href="#" data-msg="Olá! Vi o antes e depois da sala no site e quero um orçamento parecido.">Quero um projeto assim</a></p>
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section id="processo">
+  <div class="wrap">
+    <p class="eyebrow rv">Como trabalhamos</p>
+    <h2 class="rv">Do primeiro contato à montagem, tudo explicado.</h2>
+    <div class="steps">
+      <div class="step rv"><h3>Conversa</h3><p>Você conta o ambiente e a cidade pelo WhatsApp e envia fotos e medidas.</p></div>
+      <div class="step rv"><h3>Projeto e aprovação</h3><p>Desenhamos o projeto e você vê tudo antes da produção. Só seguimos com a sua aprovação.</p></div>
+      <div class="step rv"><h3>Fabricação</h3><p>Cortamos as chapas e fabricamos o móvel na nossa oficina.</p></div>
+      <div class="step rv"><h3>Montagem</h3><p>Montamos na sua casa e conferimos portas, gavetas e ferragens.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- POR QUE -->
+<section class="alt">
+  <div class="wrap why">
+    <div>
+      <p class="eyebrow rv">Por que a Príncipe</p>
+      <h2 class="rv">Marcenaria de verdade, bem explicada.</h2>
+      <p class="lead rv">Antes de fechar, você entende o que está incluso: acabamentos, ferragens e o que o orçamento cobre.</p>
+    </div>
+    <ul>
+      <li class="rv"><i>✓</i><div><b>Feito na sua medida</b><span>O móvel é desenhado para o seu espaço, não o contrário.</span></div></li>
+      <li class="rv"><i>✓</i><div><b>Projeto antes de produzir</b><span>Você vê o projeto e aprova antes da produção.</span></div></li>
+      <li class="rv"><i>✓</i><div><b>Atendemos arquitetos e designers</b><span>Também executamos projetos de profissionais parceiros.</span></div></li>
+      <li class="rv"><i>✓</i><div><b>Puxador escolhido com você</b><span>Os detalhes do dia a dia são decididos junto com o cliente.</span></div></li>
+      <li class="rv"><i>✓</i><div><b>Orçamento pelo WhatsApp</b><span>Direto, sem formulário longo.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ORÇAMENTO -->
+<section id="orcamento">
+  <div class="wrap">
+    <div class="quote rv">
+      <div>
+        <p class="eyebrow">Orçamento</p>
+        <h2>Vamos planejar o seu?</h2>
+        <p class="lead">Escolha o ambiente, diga sua cidade e abra a conversa no WhatsApp já com a mensagem pronta.</p>
+      </div>
+      <form id="qf" onsubmit="return false">
+        <div><label for="amb">Ambiente</label>
+          <select id="amb">
+            <option>Cozinha</option><option>Quarto</option><option>Sala (painel, rack, buffet)</option><option>Banheiro</option><option>Área de trabalho</option><option>Porta de correr</option><option>Outro</option>
+          </select></div>
+        <div><label for="cid">Cidade / bairro</label>
+          <input type="text" id="cid" placeholder="Ex.: Rio de Janeiro, Tijuca"></div>
+        <div><label for="det">O que você tem em mente? (opcional)</label>
+          <textarea id="det" placeholder="Ex.: armário para a parede da sala, com espaço para a TV."></textarea></div>
+        <a id="qsend" class="btn btn-wa wa-dyn" href="#">Enviar no WhatsApp</a>
+        <p class="hint">Dica: mande fotos do local e as medidas aproximadas. Isso acelera o orçamento. WhatsApp: (21) 98397-9044</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="alt">
+  <div class="wrap">
+    <p class="eyebrow rv">Dúvidas</p>
+    <h2 class="rv">Perguntas frequentes</h2>
+    <div class="faq">
+      <details class="rv"><summary>O que preciso enviar para pedir o orçamento?</summary><p>Conte o ambiente e a sua cidade e mande fotos do local, as medidas aproximadas e, se tiver, referências do que você gostou. Se já existe projeto de arquiteto ou designer, envie também.</p></details>
+      <details class="rv"><summary>Vocês fazem o projeto do móvel?</summary><p>Sim. Desenhamos o projeto e mostramos a você antes da produção. Só seguimos com a sua aprovação.</p></details>
+      <details class="rv"><summary>Como são os armários por dentro?</summary><p>A parte interna é sempre branca. O acabamento madeirado ou colorido vai nas portas e onde aparece. Usamos dobradiça com amortecimento (fechamento suave) e os armários levam prateleira interna. O puxador é escolhido junto com você.</p></details>
+      <details class="rv"><summary>Qual é o prazo?</summary><p>O prazo é combinado junto com o orçamento, de acordo com o projeto.</p></details>
+      <details class="rv"><summary>Vocês montam na minha casa?</summary><p>Sim. Fabricamos na nossa oficina e montamos no seu ambiente.</p></details>
+      <details class="rv"><summary>Trabalham com projeto de arquiteto?</summary><p>Sim. Executamos projetos de arquitetos e designers, seguindo o detalhamento recebido.</p></details>
+      <details class="rv"><summary>Em quais regiões vocês atendem?</summary><p>Atendemos Grande Tijuca, Zona Sul, Barra da Tijuca e Recreio. Para outras localidades, chame no WhatsApp com a sua cidade e o seu bairro e consultamos.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <img src="logo.png" alt="Príncipe Marcenaria">
+        <p>Móveis planejados sob medida no Rio de Janeiro.</p>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <a class="wa" href="#" data-msg="Olá! Vim pelo site e quero um orçamento. Ambiente: ___ Cidade/bairro: ___">WhatsApp (21) 98397-9044</a>
+        <a href="https://www.instagram.com/marcenariaprincipe/" target="_blank" rel="noopener">Instagram @marcenariaprincipe</a>
+      </div>
+      <div>
+        <h4>Navegue</h4>
+        <a href="#servicos">O que fazemos</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#processo">Como trabalhamos</a>
+        <a href="#faq">Dúvidas</a>
+      </div>
+    </div>
+    <p class="copy">© <span id="yr"></span> Príncipe Marcenaria. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<a class="fab wa" href="#" data-msg="Olá! Vim pelo site e quero um orçamento. Ambiente: ___ Cidade/bairro: ___" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.6 4.1 1.6 5.9L0 24l6.4-1.7a11.9 11.9 0 0 0 5.6 1.4c6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.3zM12 21.7c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.8 1 1-3.7-.2-.4a9.8 9.8 0 0 1-1.5-5.2C2.1 6.5 6.5 2.1 12 2.1c2.6 0 5.1 1 6.9 2.9a9.7 9.7 0 0 1 2.9 6.9c0 5.4-4.4 9.8-9.8 9.8zm5.4-7.3c-.3-.1-1.7-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.1-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 1.8.8 2.5.8 3.4.7.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+</a>
+
 <script>
-// Carregador: busca a tela do app no Google (sem cookies) a cada abertura.
-// Mudou o app e publicou no Google: este link já pega a versão nova. Sem internet: usa a última cópia do aparelho.
-(function () {
-  var U = 'https://script.google.com/macros/s/AKfycbwhhvXh2P5FJ-xxEer7WphjPDqpS7Gu8kgU5TzNiuDUdDRm8bVkWcGAqaU39yW1-gzJtA/exec?pagina=1';
-  function poe(h) { document.open(); document.write(h); document.close(); }
-  function copia() { try { return localStorage.getItem('paginaApp'); } catch (e) { return null; } }
-  var ctl = window.AbortController ? new AbortController() : null;
-  var tm = setTimeout(function () { if (ctl) ctl.abort(); }, 12000);
-  fetch(U + '&t=' + Date.now(), { credentials: 'omit', cache: 'no-store', signal: ctl ? ctl.signal : undefined })
-    .then(function (r) { if (!r.ok) throw new Error('status ' + r.status); return r.text(); })
-    .then(function (h) { clearTimeout(tm); if (h.indexOf('id="tela"') < 0) throw new Error('tela'); try { localStorage.setItem('paginaApp', h); } catch (e) {} poe(h); })
-    .catch(function () { clearTimeout(tm); var h = copia(); if (h) poe(h); else document.getElementById('c').textContent = 'Sem internet agora. Feche e abra de novo.'; });
+(function(){
+  var NUM="5521983979044";
+  function link(msg){return "https://wa.me/"+NUM+"?text="+encodeURIComponent(msg)}
+  document.querySelectorAll(".wa").forEach(function(a){
+    a.href=link(a.getAttribute("data-msg")||"Olá! Quero um orçamento de marcenaria.");
+    a.target="_blank"; a.rel="noopener";
+  });
+  var amb=document.getElementById("amb"), det=document.getElementById("det"), cid=document.getElementById("cid"), send=document.getElementById("qsend");
+  function upd(){
+    var m="Olá! Vim pelo site e quero um orçamento.\nAmbiente: "+amb.value+"\nCidade/bairro: "+(cid.value.trim()||"___");
+    if(det.value.trim()) m+="\nO que tenho em mente: "+det.value.trim();
+    send.href=link(m); send.target="_blank"; send.rel="noopener";
+  }
+  amb.addEventListener("change",upd); det.addEventListener("input",upd); cid.addEventListener("input",upd); upd();
+  var h=document.querySelector("header");
+  function sc(){h.classList.toggle("scrolled",window.scrollY>40)} sc(); window.addEventListener("scroll",sc,{passive:true});
+  document.getElementById("yr").textContent=new Date().getFullYear();
+  var els=document.querySelectorAll(".rv");
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+    els.forEach(function(e){io.observe(e)});
+  } else els.forEach(function(e){e.classList.add("in")});
 })();
 </script>
 </body>

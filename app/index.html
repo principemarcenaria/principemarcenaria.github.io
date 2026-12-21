@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#8A5A2B">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Príncipe Marcenaria">
+<title>Príncipe Marcenaria</title>
+<style>html,body{margin:0;height:100%;background:#F6F4F0;color:#8A5A2B;font:18px system-ui,sans-serif}#c{display:flex;align-items:center;justify-content:center;height:100%;text-align:center;padding:20px;box-sizing:border-box}</style>
+</head>
+<body>
+<div id="c">Abrindo a Príncipe Marcenaria…</div>
+<script>
+// Carregador: busca a tela do app no Google (sem cookies) a cada abertura.
+// Mudou o app e publicou no Google: este link já pega a versão nova. Sem internet: usa a última cópia do aparelho.
+(function () {
+  var U = 'https://script.google.com/macros/s/AKfycbwhhvXh2P5FJ-xxEer7WphjPDqpS7Gu8kgU5TzNiuDUdDRm8bVkWcGAqaU39yW1-gzJtA/exec?pagina=1';
+  function poe(h) { document.open(); document.write(h); document.close(); }
+  function copia() { try { return localStorage.getItem('paginaApp'); } catch (e) { return null; } }
+  var ctl = window.AbortController ? new AbortController() : null;
+  var tm = setTimeout(function () { if (ctl) ctl.abort(); }, 12000);
+  fetch(U + '&t=' + Date.now(), { credentials: 'omit', cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+    .then(function (r) { if (!r.ok) throw new Error('status ' + r.status); return r.text(); })
+    .then(function (h) { clearTimeout(tm); if (h.indexOf('id="tela"') < 0) throw new Error('tela'); try { localStorage.setItem('paginaApp', h); } catch (e) {} poe(h); })
+    .catch(function () { clearTimeout(tm); var h = copia(); if (h) poe(h); else document.getElementById('c').textContent = 'Sem internet agora. Feche e abra de novo.'; });
+})();
+</script>
+</body>
+</html>
