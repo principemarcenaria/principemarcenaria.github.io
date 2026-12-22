@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "br.com.principemarcenaria.app",
+    "sha256_cert_fingerprints": ["19:5A:38:81:E9:0B:D5:9F:F8:BC:59:E9:29:84:5E:A6:23:E8:39:B5:46:04:AE:1A:DF:1E:6F:94:30:0A:94:5F"]
+  }
+}]
