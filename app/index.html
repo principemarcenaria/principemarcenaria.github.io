@@ -16,20 +16,29 @@
 <body>
 <div id="c">Abrindo a Príncipe Marcenaria…</div>
 <script>
-// Carregador: busca a tela do app no Google (sem cookies) a cada abertura.
-// Mudou o app e publicou no Google: este link já pega a versão nova. Sem internet: usa a última cópia do aparelho.
+// Carregador: abre na hora pela última cópia guardada no aparelho e confere por trás se o Google tem versão nova.
+// Mudou o app e publicou no Google: a própria tela se atualiza; e a cópia daqui também é trocada, para nunca ficar presa numa versão ruim.
 (function () {
-  var U = 'https://script.google.com/macros/s/AKfycbwhhvXh2P5FJ-xxEer7WphjPDqpS7Gu8kgU5TzNiuDUdDRm8bVkWcGAqaU39yW1-gzJtA/exec?pagina=1';
+  var E = 'https://script.google.com/macros/s/AKfycbwhhvXh2P5FJ-xxEer7WphjPDqpS7Gu8kgU5TzNiuDUdDRm8bVkWcGAqaU39yW1-gzJtA/exec';
   function poe(h) { document.open(); document.write(h); document.close(); }
-  function copia() { try { return localStorage.getItem('paginaApp'); } catch (e) { return null; } }
-  var ctl = window.AbortController ? new AbortController() : null;
-  // com cópia no aparelho espera só 5 s pela internet; sem cópia, 15 s
-  var tm = setTimeout(function () { if (ctl) ctl.abort(); }, copia() ? 5000 : 15000);
+  function copia() { try { var h = localStorage.getItem('paginaApp'); return h && h.indexOf('id="tela"') >= 0 && h.indexOf('</html>') > 0 ? h : null; } catch (e) { return null; } }
+  function guarda(h) { try { localStorage.setItem('paginaApp', h); } catch (e) {} }
+  function pega(q, seg) {
+    var ctl = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ctl) ctl.abort(); }, seg * 1000);
+    return fetch(E + '?' + q + '&t=' + Date.now(), { credentials: 'omit', cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { if (!r.ok) throw new Error('status ' + r.status); return r.text(); })
+      .then(function (t) { clearTimeout(tm); return t; }, function (e) { clearTimeout(tm); throw e; });
+  }
+  function baixa(seg) { return pega('pagina=1', seg).then(function (h) { if (h.indexOf('id="tela"') < 0 || h.indexOf('</html>') < 0) throw new Error('tela'); guarda(h); return h; }); }
   if ('serviceWorker' in navigator) try { navigator.serviceWorker.register('sw.js'); } catch (e) {}
-  fetch(U + '&t=' + Date.now(), { credentials: 'omit', cache: 'no-store', signal: ctl ? ctl.signal : undefined })
-    .then(function (r) { if (!r.ok) throw new Error('status ' + r.status); return r.text(); })
-    .then(function (h) { clearTimeout(tm); if (h.indexOf('id="tela"') < 0) throw new Error('tela'); try { localStorage.setItem('paginaApp', h); } catch (e) {} poe(h); })
-    .catch(function () { clearTimeout(tm); var h = copia(); if (h) poe(h); else document.getElementById('c').textContent = 'Sem internet agora. Feche e abra de novo.'; });
+  var c = copia();
+  if (c) {
+    setTimeout(function () {
+      pega('versao=1', 20).then(function (v) { v = v.trim(); if (/^[0-9a-f]{12}$/.test(v) && c.indexOf("'" + v + "'") < 0) return baixa(60); }).catch(function () {});
+    }, 2500);
+    return poe(c);
+  }
+  baixa(30).then(poe).catch(function () { document.getElementById('c').textContent = 'Sem internet agora. Feche e abra de novo.'; });
 })();
 </script>
 </body>
