@@ -5,7 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Príncipe Marcenaria | Marcenaria e móveis planejados sob medida no Rio de Janeiro</title>
 <meta name="description" content="Marcenaria e móveis planejados sob medida no Rio de Janeiro: cozinhas, armários, painéis, racks e gabinetes. Peça seu orçamento pelo WhatsApp.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Príncipe Marcenaria","description":"Marcenaria e móveis planejados sob medida no Rio de Janeiro.","telephone":"+55 21 98397-9044","areaServed":["Grande Tijuca","Zona Sul","Barra da Tijuca","Recreio dos Bandeirantes"],"sameAs":["https://www.instagram.com/marcenariaprincipe/","https://share.google/YXFkcQiq9FyhqMcUU"]}</script>
+<link rel="canonical" href="https://principemarcenaria.com.br/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/icone.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://principemarcenaria.com.br/">
+<meta property="og:site_name" content="Príncipe Marcenaria">
+<meta property="og:title" content="Príncipe Marcenaria | Móveis planejados sob medida no Rio">
+<meta property="og:description" content="Cozinhas, armários, painéis e gabinetes sob medida. Peça seu orçamento pelo WhatsApp.">
+<meta property="og:image" content="https://principemarcenaria.com.br/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Príncipe Marcenaria","url":"https://principemarcenaria.com.br/","image":"https://principemarcenaria.com.br/compartilhar.jpg","description":"Marcenaria e móveis planejados sob medida no Rio de Janeiro.","telephone":"+55 21 98397-9044","areaServed":["Grande Tijuca","Zona Sul","Barra da Tijuca","Recreio dos Bandeirantes"],"sameAs":["https://www.instagram.com/marcenariaprincipe/","https://share.google/YXFkcQiq9FyhqMcUU"]}</script>
 <style>
 :root{
   --bg:#26251F; --bg2:#1E1D18; --bg3:#2F2E27;
@@ -38,6 +51,8 @@ h2{font-size:clamp(1.9rem,4vw,3rem);margin:.6rem 0 1rem}
 
 /* header */
 header{position:fixed;inset:0 0 auto 0;z-index:50;transition:.3s background,.3s border-color;border-bottom:1px solid transparent}
+header::before{content:"";position:absolute;inset:0 0 -34px 0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(24,23,19,.78),transparent)}
+header.scrolled::before{display:none}
 header.scrolled{background:rgba(30,29,24,.92);backdrop-filter:blur(10px);border-color:var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:76px}
 .nav{height:84px}.nav img{height:68px;width:auto}
@@ -140,8 +155,9 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:56px 0 100
 @media(max-width:760px){.foot{grid-template-columns:1fr}}
 
 /* whatsapp flutuante */
-.fab{position:fixed;right:18px;bottom:18px;z-index:60;width:62px;height:62px;border-radius:50%;background:var(--wa);color:var(--cream);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:.2s transform}
+.fab{position:fixed;right:18px;bottom:18px;z-index:60;width:62px;height:62px;border-radius:50%;background:var(--wa);color:var(--cream);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:.2s transform,.2s opacity,.2s visibility}
 .fab:hover{transform:scale(1.07)}
+.fab.some{opacity:0;visibility:hidden;pointer-events:none}
 .fab svg{width:30px;height:30px}
 
 /* reveal */
@@ -156,7 +172,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:56px 0 100
 
 <header id="top">
   <div class="wrap nav">
-    <a href="#top" aria-label="Príncipe Marcenaria"><img src="logo.png" alt="Príncipe Marcenaria"></a>
+    <a href="#top" aria-label="Príncipe Marcenaria"><img src="logo-claro.png" alt="Príncipe Marcenaria"></a>
     <ul>
       <li><a href="#servicos">O que fazemos</a></li>
       <li><a href="#projetos">Projetos</a></li>
@@ -215,7 +231,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:56px 0 100
   <div class="wrap">
     <p class="eyebrow rv">Projetos</p>
     <h2 class="rv">Obras reais, feitas por nós.</h2>
-    <p class="lead rv">Um projeto por card, com a decisão de execução em uma linha.</p>
+    <p class="lead rv">Algumas das obras que já entregamos.</p>
     <div class="gallery">
       <figure class="ph g1 rv"><img loading="lazy" src="fotos/sala-painel.webp" alt="Sala com painel de placas amadeiradas de ponta a ponta"><figcaption class="cap"><small>Sala · Painel</small><b>Placas amadeiradas de ponta a ponta</b></figcaption></figure>
       <figure class="ph g2 rv"><img loading="lazy" src="fotos/cozinha-ilha.webp" alt="Cozinha com armários altos brancos e com portas de vidro, armários verdes e tampo amadeirado" style="object-position:center 55%"><figcaption class="cap"><small>Cozinha</small><b>Armários altos, portas de vidro e tampo amadeirado</b></figcaption></figure>
@@ -319,7 +335,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:56px 0 100
   <div class="wrap">
     <div class="foot">
       <div>
-        <img src="logo.png" alt="Príncipe Marcenaria">
+        <img src="logo-claro.png" alt="Príncipe Marcenaria">
         <p>Móveis planejados sob medida no Rio de Janeiro.</p>
       </div>
       <div>
@@ -360,6 +376,9 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:56px 0 100
   amb.addEventListener("change",upd); det.addEventListener("input",upd); cid.addEventListener("input",upd); upd();
   var h=document.querySelector("header");
   function sc(){h.classList.toggle("scrolled",window.scrollY>40)} sc(); window.addEventListener("scroll",sc,{passive:true});
+  // o botão flutuante sai da frente quando o formulário está na tela
+  var fab=document.querySelector(".fab"), frm=document.getElementById("qf");
+  if("IntersectionObserver" in window) new IntersectionObserver(function(es){fab.classList.toggle("some",es[0].isIntersecting)}).observe(frm);
   document.getElementById("yr").textContent=new Date().getFullYear();
   var els=document.querySelectorAll(".rv");
   if("IntersectionObserver" in window){
