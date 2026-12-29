@@ -1,3 +1,4 @@
 User-agent: *
 Disallow: /app/
+Disallow: /cliente/
 Sitemap: https://principemarcenaria.com.br/sitemap.xml
